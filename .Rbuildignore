@@ -3,3 +3,5 @@
 ^LICENSE\.md$
 ^data_raw$
 ^Instrucciones\.md$
+^README\.Rmd$
+^\.github$
