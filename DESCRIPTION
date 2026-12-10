@@ -1,17 +1,30 @@
 Package: turismoarg
-Title: What the Package Does (One Line, Title Case)
+Title: Análisis del Turismo Interno en Argentina
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+    person("Joaquín", "Larroux", , "joaquinlarroux@gmail.com", role = c("aut", "cre"))
+Description: Herramientas para analizar el turismo interno en Argentina.
+    Permite calcular la variación interanual de los viajeros hospedados en
+    cada región turística y armar un ranking de regiones según su oferta
+    hotelera. Incluye los conjuntos de datos 'viajeros', con datos mensuales
+    por región, y 'establecimientos', con la oferta hotelera anual.
+License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
-Suggests: 
-    knitr,
-    rmarkdown
-VignetteBuilder: knitr
 URL: https://github.com/joaquin0307/turismoarg
 BugReports: https://github.com/joaquin0307/turismoarg/issues
+Depends: 
+    R (>= 4.1.0)
+Imports: 
+    cli,
+    dplyr,
+    lubridate
+Suggests: 
+    ggplot2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+LazyData: true

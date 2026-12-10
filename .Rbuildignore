@@ -1,2 +1,5 @@
 ^turismoarg\.Rproj$
 ^\.Rproj\.user$
+^LICENSE\.md$
+^data_raw$
+^Instrucciones\.md$
