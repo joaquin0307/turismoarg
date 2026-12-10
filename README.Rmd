@@ -1,0 +1,63 @@
+---
+output: github_document
+---
+
+<!-- README.md se genera a partir de README.Rmd. Editar este archivo. -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# turismoarg
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/joaquin0307/turismoarg/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/joaquin0307/turismoarg/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
+`turismoarg` es un paquete de R para analizar el turismo interno en Argentina.
+Incluye dos conjuntos de datos, `viajeros` (viajeros hospedados por mes y
+región) y `establecimientos` (oferta hotelera anual por región), y dos
+funciones:
+
+| Función | Qué hace |
+|---|---|
+| `variacion_interanual()` | Calcula la variación de viajeros de cada región respecto del año anterior. |
+| `ranking_regiones()` | Ordena las regiones según establecimientos, plazas o tasa de ocupación de un año. |
+
+## Instalación
+
+Se puede instalar la versión en desarrollo desde GitHub:
+
+``` r
+# install.packages("devtools")
+devtools::install_github("joaquin0307/turismoarg")
+```
+
+## Ejemplos rápidos
+
+```{r}
+library(turismoarg)
+```
+
+Variación interanual de los viajeros de cada región (primeras filas):
+
+```{r}
+head(variacion_interanual(viajeros))
+```
+
+Las 3 regiones con más plazas disponibles en 2025:
+
+```{r}
+ranking_regiones(establecimientos, anio_elegido = 2025, variable = "plazas", n = 3)
+```
+
+Para un ejemplo más completo, ver la viñeta:
+`vignette("turismo", package = "turismoarg")`.
+
+## Uso de IA
+
+Parte del código de este paquete se generó con Claude (Anthropic).
+Sesión: COMPLETAR_CON_EL_LINK
