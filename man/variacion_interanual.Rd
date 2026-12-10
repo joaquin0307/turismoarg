@@ -2,13 +2,29 @@
 % Please edit documentation in R/variacion_interanual.R
 \name{variacion_interanual}
 \alias{variacion_interanual}
-\title{Variacion interanual}
+\title{Variación interanual de viajeros por región}
 \usage{
 variacion_interanual(datos, como_porcentaje = TRUE)
 }
 \arguments{
-\item{datos}{datos}
+\item{datos}{Un data frame con la estructura de \link{viajeros}. Tiene que tener
+las columnas \code{fecha}, \code{region} y \code{viajeros}.}
+
+\item{como_porcentaje}{\code{TRUE} o \code{FALSE}. Si es \code{TRUE} (por defecto), la
+variación se expresa como porcentaje. Si es \code{FALSE}, como proporción.}
+}
+\value{
+Un data frame con las columnas \code{region}, \code{anio}, \code{total} y
+\code{variacion}, ordenado por \code{region} y \code{anio}. El primer año de cada región
+tiene variación \code{NA} porque no hay año anterior. Los meses sin datos no se
+suman, por eso el total de 2020 es menor.
 }
 \description{
-Calcula la variacion.
+Suma los viajeros hospedados de cada región en cada año y calcula la
+variación respecto del año anterior.
+}
+\examples{
+variacion_interanual(viajeros)
+variacion_interanual(viajeros, como_porcentaje = FALSE)
+
 }
