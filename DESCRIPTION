@@ -13,3 +13,5 @@ Suggests:
     knitr,
     rmarkdown
 VignetteBuilder: knitr
+URL: https://github.com/joaquin0307/turismoarg
+BugReports: https://github.com/joaquin0307/turismoarg/issues
