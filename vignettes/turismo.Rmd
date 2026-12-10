@@ -1,0 +1,74 @@
+---
+title: "turismo"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{turismo}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(turismoarg)
+```
+
+# Introducción
+
+Este paquete reúne funciones para analizar el turismo interno en Argentina.
+Incluye dos conjuntos de datos: `viajeros`, con la cantidad mensual de viajeros
+hospedados en cada región, y `establecimientos`, con la oferta hotelera anual
+de cada región.
+
+# Los conjuntos de datos
+
+Revisamos la estructura de los dos conjuntos de datos.
+
+```{r datos}
+
+```
+
+# Variación interanual de viajeros
+
+La función `variacion_interanual()` calcula cuánto cambió la cantidad de
+viajeros de cada región respecto del año anterior. Por defecto la variación se
+expresa como porcentaje:
+
+```{r variacion}
+
+```
+
+Para quedarnos solo con la región Patagonia, filtramos el resultado:
+
+```{r variacion-patagonia}
+
+```
+
+# Ranking de regiones
+
+La función `ranking_regiones()` ordena las regiones según la oferta hotelera
+de un año. Estas son las 3 regiones con más plazas disponibles en 2025:
+
+```{r ranking-plazas}
+
+```
+
+Y estas son las 5 regiones con mayor tasa de ocupación en 2019:
+
+```{r ranking-ocupacion}
+
+```
+
+# Evolución de los viajeros
+
+Con el conjunto de datos `viajeros` graficamos con **ggplot2** la evolución
+mensual de los viajeros, con una línea de un color distinto para cada región.
+
+```{r grafico}
+
+```
