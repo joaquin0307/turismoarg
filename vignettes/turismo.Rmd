@@ -1,8 +1,8 @@
 ---
-title: "turismo"
+title: "Turismo interno en Argentina"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{turismo}
+  %\VignetteIndexEntry{Turismo interno en Argentina}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -30,7 +30,9 @@ de cada región.
 Revisamos la estructura de los dos conjuntos de datos.
 
 ```{r datos}
+str(viajeros)
 
+str(establecimientos)
 ```
 
 # Variación interanual de viajeros
@@ -40,13 +42,14 @@ viajeros de cada región respecto del año anterior. Por defecto la variación s
 expresa como porcentaje:
 
 ```{r variacion}
-
+variacion_interanual(viajeros)
 ```
 
 Para quedarnos solo con la región Patagonia, filtramos el resultado:
 
 ```{r variacion-patagonia}
-
+variacion_interanual(viajeros) |>
+  dplyr::filter(region == "Patagonia")
 ```
 
 # Ranking de regiones
@@ -55,13 +58,23 @@ La función `ranking_regiones()` ordena las regiones según la oferta hotelera
 de un año. Estas son las 3 regiones con más plazas disponibles en 2025:
 
 ```{r ranking-plazas}
-
+ranking_regiones(
+  establecimientos,
+  anio_elegido = 2025,
+  variable = "plazas",
+  n = 3
+)
 ```
 
 Y estas son las 5 regiones con mayor tasa de ocupación en 2019:
 
 ```{r ranking-ocupacion}
-
+ranking_regiones(
+  establecimientos,
+  anio_elegido = 2019,
+  variable = "tasa_ocupacion",
+  n = 5
+)
 ```
 
 # Evolución de los viajeros
@@ -69,6 +82,16 @@ Y estas son las 5 regiones con mayor tasa de ocupación en 2019:
 Con el conjunto de datos `viajeros` graficamos con **ggplot2** la evolución
 mensual de los viajeros, con una línea de un color distinto para cada región.
 
-```{r grafico}
-
+```{r grafico, fig.width = 7, fig.height = 4, warning = FALSE}
+ggplot2::ggplot(
+  viajeros,
+  ggplot2::aes(x = fecha, y = viajeros, color = region)
+) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    title = "Viajeros hospedados por mes y región",
+    x = "Fecha",
+    y = "Viajeros",
+    color = "Región"
+  )
 ```
