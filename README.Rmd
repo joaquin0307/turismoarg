@@ -60,4 +60,4 @@ Para un ejemplo más completo, ver la viñeta:
 ## Uso de IA
 
 Parte del código de este paquete se generó con Claude (Anthropic).
-Sesión: COMPLETAR_CON_EL_LINK
+Sesión: https://claude.ai/share/6cb76866-df35-4009-a013-d80d062b36a6
